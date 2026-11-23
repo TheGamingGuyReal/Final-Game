@@ -26,8 +26,35 @@ public class BreakoutManager : MonoBehaviour
 
         //This is the code for spawning bricks. It's not very good.
         //How could we make this spawn lots of bricks more efficiently?
-        Instantiate(BrickPrefab, new Vector3(0, 1, 0), Quaternion.identity);
-        Instantiate(BrickPrefab, new Vector3(0, 1.5f, 0), Quaternion.identity);
+
+        float n = -7f;
+        float y = 0f;
+
+        for (int x = 0; x < 6; x++)
+        {
+            AddRow();
+            AdjustY();
+        }
+        
+        void AddRow()
+        {
+            for (int x = 0; x < 8; x++)
+            {
+                Debug.Log("brick");
+                Instantiate(BrickPrefab, new Vector3(n, y, 0), Quaternion.identity);
+                n += 2;
+            }
+        }
+       
+        void AdjustY()
+        {
+            n = -7f;
+            y += 0.5f;
+        }
+
+        
+       
+        
     }
 
     void Update()
