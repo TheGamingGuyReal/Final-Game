@@ -7,7 +7,9 @@ public class MonsterController : MonoBehaviour
     //They need to know the player exists to chase them
     public PlayerMovement Target;
     //How fast do I move?
-    public float Speed = 4;
+    public float Speed = 3;
+
+    public float Health = 3;
 
     //My rigidbody
     public Rigidbody2D RB;
@@ -23,10 +25,10 @@ public class MonsterController : MonoBehaviour
         //If there is no player, don't chase
         if (Target == null) return;
         
-        //Calculate what direction the player is in
+        //Calculate what direction the player is in 
         Vector3 offset = Target.transform.position - transform.position;
         //Normalize the direction to make it always add up to 1, then multiply it by my speed
-        RB.linearVelocity = offset.normalized * Speed;
+        RB.linearVelocity = offset.normalized * Speed; 
         
         //The code for the player getting caught by me is in the PlayerMovement script
     }
@@ -34,7 +36,10 @@ public class MonsterController : MonoBehaviour
     //If I get hit by a bullet. . .
     public void GetShot()
     {
-        //Be destroyed
-        Destroy(gameObject);
+        Health -= 1;
+            if (Health <= 0)
+            {
+                Destroy(gameObject);
+            }
     }
 }

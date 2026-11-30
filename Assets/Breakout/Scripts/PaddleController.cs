@@ -15,6 +15,7 @@ public class PaddleController : MonoBehaviour
         //The only thing in this game with a RB is the ball
         Vector3 pos = transform.position;
         
+        
         //If I hit left, go left
         if (Keyboard.current.leftArrowKey.isPressed)
             pos += new Vector3(-Speed * Time.deltaTime, 0, 0);
@@ -37,6 +38,6 @@ public class PaddleController : MonoBehaviour
     {
         //Currently, the ball keeps its old X velocity
         //This is an intentionally bad answer--can you fix it?
-        return ball.RB.linearVelocity.x;
+        return (ball.transform.position.x - transform.position.x) * 3;
     }
 }
