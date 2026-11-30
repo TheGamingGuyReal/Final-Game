@@ -4,11 +4,12 @@ using UnityEngine;
 
 public class MonsterController : MonoBehaviour
 {
-    //They need to know the player exists to chase them
-    public PlayerMovement Target;
     //How fast do I move?
-    public float Speed = 3;
-
+    public float Speed = 2;
+    public EnemyProjectileController EnemyBulletPrefab;
+    public float Timer;
+    public GameObject Player;
+    
     public float Health = 3;
 
     //My rigidbody
@@ -16,23 +17,42 @@ public class MonsterController : MonoBehaviour
     
     void Start()
     {
-        //If I don't have the player assigned, use their static variable to find them
-        if(Target == null) Target = PlayerMovement.Player;
+        Player = GameObject.FindGameObjectWithTag("Player");
     }
 
     void Update()
     {
-        //If there is no player, don't chase
-        if (Target == null) return;
+        float Range = Vector2.Distance(transform.position, Player.transform.position);
+        Debug.Log(Range);
         
-        //Calculate what direction the player is in 
-        Vector3 offset = Target.transform.position - transform.position;
-        //Normalize the direction to make it always add up to 1, then multiply it by my speed
-        RB.linearVelocity = offset.normalized * Speed; 
-        
-        //The code for the player getting caught by me is in the PlayerMovement script
-    }
+        if (Range <= 6)
+        {
+            //Calculate what direction the player is in 
+            Vector3 offset = Player.transform.position - transform.position;
+            //Normalize the direction to make it always add up to 1, then multiply it by my speed
+            RB.linearVelocity = offset.normalized * Speed;
+            
+            Timer += Time.deltaTime;
 
+            if (Timer >= 1.5)
+            {
+                Shoot();
+            }
+        }
+
+        if (Range > 6)
+        {
+            Vector2 vel = new Vector2(0, 0);
+            RB.linearVelocity = vel;
+        }
+    }
+    
+    public void Shoot()
+    {
+        Instantiate(EnemyBulletPrefab, transform.position, Quaternion.identity);
+        Timer = 0;
+    }
+    
     //If I get hit by a bullet. . .
     public void GetShot()
     {

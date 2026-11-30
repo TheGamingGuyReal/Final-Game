@@ -12,19 +12,12 @@ public class PlayerMovement : MonoBehaviour
     //Just a super simple movement script
     //We've done this before, so I won't comment it
     
-    public static PlayerMovement Player;
-    
     public Rigidbody2D RB;
     public float Speed = 5;
     public ProjectileController BulletPrefab;
 
-    private void Awake()
-    {
-        //The one thing I do that's a little fancy is
-          //I record the player to a static variable
-          //so they're easy to find
-        Player = this;
-    }
+    public float Health = 3;
+    
 
     void Update()
     {
@@ -62,13 +55,13 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene("You Win");
         }
     }
-
-    private void OnCollisionEnter2D(Collision2D other)
+    
+    
+    public void GetShot()
     {
-        //If I walk into a monster or other hazard. . .
-        if (other.gameObject.CompareTag("Hazard"))
+        Health -= 1;
+        if (Health <= 0)
         {
-            //Lose the game!
             SceneManager.LoadScene("You Lose");
         }
     }
