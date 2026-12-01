@@ -23,7 +23,6 @@ public class MonsterController : MonoBehaviour
     void Update()
     {
         float Range = Vector2.Distance(transform.position, Player.transform.position);
-        Debug.Log(Range);
         
         if (Range <= 6)
         {

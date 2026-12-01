@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -11,16 +12,30 @@ public class PlayerMovement : MonoBehaviour
 {
     //Just a super simple movement script
     //We've done this before, so I won't comment it
-    
+    public TextMeshPro AmmoText;
+    public TextMeshPro HealthText;
     public Rigidbody2D RB;
     public float Speed = 5;
     public ProjectileController BulletPrefab;
+    public int MaxAmmo = 5;
+    public int CurrentAmmo;
+    public float ReloadTimer = 2;
+    public bool IsReloading = false;
 
-    public float Health = 3;
+    public int Health = 10;
+
+
+    void Start()
+    {
+        CurrentAmmo = MaxAmmo;
+        AmmoText.text = CurrentAmmo.ToString();
+        HealthText.text = Health.ToString();
+    }
     
-
     void Update()
     {
+        HealthText.text = Health.ToString();
+        
         //You've seen this movement code before
         Vector2 vel = Vector2.zero;
         if (Keyboard.current.dKey.isPressed)
@@ -36,13 +51,15 @@ public class PlayerMovement : MonoBehaviour
         //If I click, shoot!
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            //Okay, but where am I aiming? Let's find out where the mouse cursor is
-            Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            //This little bit of math calculates what direction the bullet should
-            //  aim to be facing at the mouse cursor. Don't sweat the details
-            float angle = Mathf.Atan2(pos.y-transform.position.y, pos.x-transform.position.x) * Mathf.Rad2Deg;
-            //Spawn the projectile where the player is, and give it a Z-rotation of the above
-            Instantiate(BulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+            if (CurrentAmmo <= 0 && IsReloading == false)
+            {
+                StartCoroutine("ReloadAmmo");
+                IsReloading = true;
+            }
+            else
+            {
+                Shoot();
+            }
         }
     }
 
@@ -55,7 +72,27 @@ public class PlayerMovement : MonoBehaviour
             SceneManager.LoadScene("You Win");
         }
     }
-    
+
+    public void Shoot()
+    {
+        if (CurrentAmmo > 0)
+        {
+            Vector3 pos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            float angle = Mathf.Atan2(pos.y - transform.position.y, pos.x - transform.position.x) * Mathf.Rad2Deg;
+            Instantiate(BulletPrefab, transform.position, Quaternion.Euler(0, 0, angle));
+            CurrentAmmo--;
+            AmmoText.text = CurrentAmmo.ToString();
+        }
+    }
+
+    IEnumerator ReloadAmmo()
+    {
+        AmmoText.text = ("...");
+        yield return new WaitForSeconds(ReloadTimer);
+        CurrentAmmo = MaxAmmo;
+        AmmoText.text = CurrentAmmo.ToString();
+        IsReloading = false;
+    }
     
     public void GetShot()
     {

@@ -9,12 +9,20 @@ public class ProjectileController : MonoBehaviour
     public Rigidbody2D RB;
     //How fast I should fly
     public float Speed = 10;
+    public float Timer;
 
     private void Update()
     {
         //Just go flying in the direction I'm facing!
         //It's up to the gun to rotate me so that I'm facing the correct direction
         RB.linearVelocity = transform.right * Speed;
+        
+        Timer += Time.deltaTime;
+        
+        if (Timer >= 1)
+        {
+            Destroy(gameObject);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
