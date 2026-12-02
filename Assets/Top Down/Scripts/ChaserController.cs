@@ -41,7 +41,7 @@ public class ChaserController : MonoBehaviour
         HealthText.text = Health.ToString();
         float Range = Vector2.Distance(transform.position, Player.transform.position);
         
-        if (Range <= 6)
+        if (Range <= 12)
         {
             //Calculate what direction the player is in 
             Vector3 offset = Player.transform.position - transform.position;
@@ -56,7 +56,7 @@ public class ChaserController : MonoBehaviour
             }
         }
 
-        if (Range > 6)
+        if (Range > 12)
         {
             Vector2 vel = new Vector2(0, 0);
             RB.linearVelocity = vel;
