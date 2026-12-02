@@ -27,13 +27,13 @@ public class ProjectileController : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        //Did what I hit have a monster script on it?
-        MonsterController mon = other.gameObject.GetComponent<MonsterController>();
+        //Did what I hit have any monster script on it?
+        ChaserController Chaser = other.gameObject.GetComponent<ChaserController>();
         //If so. . .
-        if (mon != null)
+        if (Chaser != null)
         {
             //Tell them they got shot!
-            mon.GetShot();
+            Chaser.GetShot();
         }
         
         //If I bump into something that isn't the player

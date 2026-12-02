@@ -103,7 +103,6 @@ GameObject:
   - component: {fileID: 6717846651393054802}
   - component: {fileID: 5157588748699979313}
   - component: {fileID: 5386565553215034753}
-  - component: {fileID: -1153192149151314413}
   m_Layer: 0
   m_Name: Monster
   m_TagString: Hazard
@@ -139,10 +138,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06bf4a4ce35035f4c8fbe1371d6c380b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Target: {fileID: 0}
   Speed: 2
   EnemyBulletPrefab: {fileID: -4194084093197648921, guid: 02a19e074253346459b096a59c58b060, type: 3}
   Timer: 0
+  Player: {fileID: 0}
+  HealthText: {fileID: 0}
   Health: 3
   RB: {fileID: 5157588748699979313}
 --- !u!50 &5157588748699979313
@@ -208,39 +208,3 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.4
---- !u!58 &-1153192149151314413
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7833502547882765040}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 10

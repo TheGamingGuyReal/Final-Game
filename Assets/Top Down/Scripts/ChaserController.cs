@@ -1,14 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
-public class MonsterController : MonoBehaviour
+public class ChaserController : MonoBehaviour
 {
     //How fast do I move?
     public float Speed = 2;
     public EnemyProjectileController EnemyBulletPrefab;
     public float Timer;
     public GameObject Player;
+    public TextMeshPro HealthText;
     
     public float Health = 3;
 
@@ -18,10 +20,12 @@ public class MonsterController : MonoBehaviour
     void Start()
     {
         Player = GameObject.FindGameObjectWithTag("Player");
+        HealthText.text = Health.ToString();
     }
 
     void Update()
     {
+        HealthText.text = Health.ToString();
         float Range = Vector2.Distance(transform.position, Player.transform.position);
         
         if (Range <= 6)
