@@ -15,6 +15,18 @@ public class TurretController : MonoBehaviour
     //My rigidbody
     public Rigidbody2D RB;
     
+    public static List<TurretController> Enemies = new List<TurretController>();
+    
+    public void OnEnable()
+    {
+        TurretController.Enemies.Add(this);
+    }
+
+    public void OnDestroy()
+    {
+        TurretController.Enemies.Remove(this);
+    }
+    
     void Start()
     {
         Player = GameObject.FindGameObjectWithTag("Player");

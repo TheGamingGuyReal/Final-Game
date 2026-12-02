@@ -16,6 +16,19 @@ public class ChaserController : MonoBehaviour
 
     //My rigidbody
     public Rigidbody2D RB;
+
+
+    public static List<ChaserController> Enemies = new List<ChaserController>();
+
+    public void OnEnable()
+    {
+        Enemies.Add(this);
+    }
+
+    public void OnDestroy()
+    {
+        Enemies.Remove(this);
+    }
     
     void Start()
     {
