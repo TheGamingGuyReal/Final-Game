@@ -46,7 +46,7 @@ public class EnemyProjectileController : MonoBehaviour
         }
         
         //If I bump into something that isn't another hazard
-        if (!other.gameObject.CompareTag("Hazard"))
+        if (!other.gameObject.CompareTag("Hazard") && !other.gameObject.CompareTag("EnemyProjectile"))
         {
             //then self destruct
             Destroy(gameObject);

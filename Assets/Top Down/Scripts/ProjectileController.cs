@@ -35,6 +35,13 @@ public class ProjectileController : MonoBehaviour
             //Tell them they got shot!
             Chaser.GetShot();
         }
+        TurretController Turret = other.gameObject.GetComponent<TurretController>();
+        //If so. . .
+        if (Turret != null)
+        {
+            //Tell them they got shot!
+            Turret.GetShot();
+        }
         
         //If I bump into something that isn't the player
         if (!other.gameObject.CompareTag("Player"))
