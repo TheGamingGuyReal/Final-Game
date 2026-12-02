@@ -10,7 +10,7 @@ public class TurretController : MonoBehaviour
     public GameObject Player;
     public TextMeshPro HealthText;
     
-    public float Health = 8;
+    public float Health = 5;
 
     //My rigidbody
     public Rigidbody2D RB;

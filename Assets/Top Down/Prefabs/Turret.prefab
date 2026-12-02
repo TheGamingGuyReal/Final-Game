@@ -234,7 +234,7 @@ MonoBehaviour:
   Timer: 0
   Player: {fileID: 0}
   HealthText: {fileID: 4181536494011892048}
-  Health: 8
+  Health: 5
   RB: {fileID: 6560684335053664727}
 --- !u!50 &6560684335053664727
 Rigidbody2D:

@@ -794,6 +794,7 @@ MonoBehaviour:
   ExitText: {fileID: 1801984878}
   EnemyCount: 0
   TurretCount: 0
+  Timer: 0
 --- !u!1001 &1825056163
 PrefabInstance:
   m_ObjectHideFlags: 0
