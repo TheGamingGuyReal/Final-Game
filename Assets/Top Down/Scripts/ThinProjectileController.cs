@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class ThinProjectileController : MonoBehaviour
 {
@@ -11,19 +12,23 @@ public class ThinProjectileController : MonoBehaviour
     public float Speed = 8;
     public GameObject Player;
     public float Timer;
+    //public float Spread;
 
     private void Start()
     {
         RB = GetComponent<Rigidbody2D>();
         Player = GameObject.FindGameObjectWithTag("Player");
+        //Spread = Random.Range(0.8f, 1.2f);
         
         Vector3 Direction = Player.transform.position - transform.position;
+        //Debug.Log(Spread);
+        //Debug.Log(Direction);
         RB.linearVelocity = new Vector2(Direction.x, Direction.y).normalized * Speed;
-        
+
         float Rotation = Mathf.Atan2(Direction.y, Direction.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, Rotation);
     }
-
+    
     private void Update()
     {
         Timer += Time.deltaTime;

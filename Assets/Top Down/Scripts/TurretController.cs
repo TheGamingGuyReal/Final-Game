@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class TurretController : MonoBehaviour
 {
-    public EnemyProjectileController EnemyBulletPrefab;
+    public ThinProjectileController EnemyBulletPrefab;
     public float Timer;
     public GameObject Player;
     public TextMeshPro HealthText;

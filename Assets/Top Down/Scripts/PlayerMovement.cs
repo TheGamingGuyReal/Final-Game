@@ -62,16 +62,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
     }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        //If I walk into the exit. . .
-        if (other.gameObject.CompareTag("Exit"))
-        {
-            //Win the game!
-            SceneManager.LoadScene("You Win");
-        }
-    }
+    
 
     public void Shoot()
     {

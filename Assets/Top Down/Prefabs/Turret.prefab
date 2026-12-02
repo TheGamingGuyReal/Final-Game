@@ -230,7 +230,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c9a725e3df6f12478d7dbcfb1a60a15, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretController
-  EnemyBulletPrefab: {fileID: 6663780814842220578, guid: 21c889c6d73f5c1498dde9ff5e2b3728, type: 3}
+  EnemyBulletPrefab: {fileID: -9195991823122819637, guid: 21c889c6d73f5c1498dde9ff5e2b3728, type: 3}
   Timer: 0
   Player: {fileID: 0}
   HealthText: {fileID: 4181536494011892048}
