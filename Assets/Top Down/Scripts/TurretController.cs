@@ -48,7 +48,7 @@ public class TurretController : MonoBehaviour
             }
         }
 
-        if (Range > 6)
+        if (Range >= 0)
         {
             Vector2 vel = new Vector2(0, 0);
             RB.linearVelocity = vel;

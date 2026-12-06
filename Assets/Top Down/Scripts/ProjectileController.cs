@@ -50,6 +50,14 @@ public class ProjectileController : MonoBehaviour
             Barricade.GetShot();
         }
         
+        SnowballController Snowball = other.gameObject.GetComponent<SnowballController>();
+        //If so. . .
+        if (Snowball != null)
+        {
+            //Tell them they got shot!
+            Snowball.GetShot();
+        }
+        
         //If I bump into something that isn't the player
         if (!other.gameObject.CompareTag("Player"))
         {

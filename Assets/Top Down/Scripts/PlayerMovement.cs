@@ -23,6 +23,9 @@ public class PlayerMovement : MonoBehaviour
     public bool IsReloading = false;
 
     public int Health = 10;
+    public bool IsChilled = false;
+    public float ChillDuration = 2;
+    public float ChilledSpeed = 2.5f;
 
 
     void Start()
@@ -47,6 +50,22 @@ public class PlayerMovement : MonoBehaviour
         else if (Keyboard.current.sKey.isPressed)
             vel.y = -Speed;
         RB.linearVelocity = vel;
+
+        if (IsChilled == true)
+        {
+            Speed = ChilledSpeed;
+        }
+        else
+        {
+            Speed = 5;
+        }
+        
+        
+        if (Keyboard.current.rKey.wasPressedThisFrame && IsReloading == false)
+        {
+            StartCoroutine("ReloadAmmo");
+            IsReloading = true;
+        }
         
         //If I click, shoot!
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -56,9 +75,13 @@ public class PlayerMovement : MonoBehaviour
                 StartCoroutine("ReloadAmmo");
                 IsReloading = true;
             }
-            else
+            else if (CurrentAmmo >= 1 && IsReloading == false)
             {
                 Shoot();
+            }
+            else
+            {
+                return;
             }
         }
     }
@@ -88,6 +111,20 @@ public class PlayerMovement : MonoBehaviour
     public void GetShot()
     {
         Health -= 1;
+        if (Health <= 0)
+        {
+            SceneManager.LoadScene("You Lose");
+        }
+    }
+
+
+    IEnumerator GetChilled()
+    {
+        Health -= 1;
+        IsChilled = true;
+        yield return new WaitForSeconds(ChillDuration);
+        IsChilled = false;
+        
         if (Health <= 0)
         {
             SceneManager.LoadScene("You Lose");

@@ -6,7 +6,7 @@ using UnityEngine;
 public class BarricadeController : MonoBehaviour
 {
     public BarricadeProjectileController EnemyBulletPrefab;
-    public float Timer;
+    public float Timer = 3;
     public GameObject Player;
     public TextMeshPro HealthText;
     
@@ -19,18 +19,19 @@ public class BarricadeController : MonoBehaviour
     
     public void OnEnable()
     {
-        BarricadeController.Enemies.Add(this);
+        Enemies.Add(this);
     }
 
     public void OnDestroy()
     {
-        BarricadeController.Enemies.Remove(this);
+        Enemies.Remove(this);
     }
     
     void Start()
     {
         Player = GameObject.FindGameObjectWithTag("Player");
         HealthText.text = Health.ToString();
+        Timer = 3;
     }
 
     void Update()
@@ -48,7 +49,7 @@ public class BarricadeController : MonoBehaviour
             }
         }
 
-        if (Range > 6)
+        if (Range >= 0)
         {
             Vector2 vel = new Vector2(0, 0);
             RB.linearVelocity = vel;
