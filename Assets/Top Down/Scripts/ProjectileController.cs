@@ -42,6 +42,13 @@ public class ProjectileController : MonoBehaviour
             //Tell them they got shot!
             Turret.GetShot();
         }
+        BarricadeController Barricade = other.gameObject.GetComponent<BarricadeController>();
+        //If so. . .
+        if (Barricade != null)
+        {
+            //Tell them they got shot!
+            Barricade.GetShot();
+        }
         
         //If I bump into something that isn't the player
         if (!other.gameObject.CompareTag("Player"))

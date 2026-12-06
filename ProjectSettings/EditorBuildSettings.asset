@@ -21,7 +21,10 @@ EditorBuildSettings:
     path: Assets/Top Down/Level Select.unity
     guid: 44078304e5c073145a3eae2e4ff586f3
   - enabled: 1
-    path: Assets/Top Down/Level 1.unity
+    path: Assets/Top Down/Level 2.unity
     guid: d438a4fc498b38247b3f23b87b3300eb
+  - enabled: 1
+    path: Assets/Top Down/Level 1.unity
+    guid: 45c200d70b101144da3a6a6637b3ae42
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
