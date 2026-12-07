@@ -10,18 +10,20 @@ public class ExitScript : MonoBehaviour
     public int TurretCount = TurretController.Enemies.Count;
     public int BarricadeCount = BarricadeController.Enemies.Count;
     public int SnowballCount = SnowballController.Enemies.Count;
+    public int BruiserCount = BruiserController.Enemies.Count;
+    public int RandomCount = RandomController.Enemies.Count;
     public float Timer;
     
     void Start()
     {
 
-        EnemyCount = ChaserController.Enemies.Count + TurretController.Enemies.Count + BarricadeController.Enemies.Count + SnowballController.Enemies.Count;
+        EnemyCount = ChaserController.Enemies.Count + TurretController.Enemies.Count + BarricadeController.Enemies.Count + SnowballController.Enemies.Count + BruiserController.Enemies.Count + RandomController.Enemies.Count;
         ExitText.text = "Enemies Left: " + EnemyCount;
     }
     
     void Update()
     {
-        EnemyCount = ChaserController.Enemies.Count + TurretController.Enemies.Count + BarricadeController.Enemies.Count + SnowballController.Enemies.Count;
+        EnemyCount = ChaserController.Enemies.Count + TurretController.Enemies.Count + BarricadeController.Enemies.Count + SnowballController.Enemies.Count + BruiserController.Enemies.Count + RandomController.Enemies.Count;
         ExitText.text = "Enemies Left: " + EnemyCount;
         if (EnemyCount <= 0)
         {

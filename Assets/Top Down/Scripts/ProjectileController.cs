@@ -57,6 +57,22 @@ public class ProjectileController : MonoBehaviour
             //Tell them they got shot!
             Snowball.GetShot();
         }
+
+        BruiserController Bruiser = other.gameObject.GetComponent<BruiserController>();
+        //If so. . .
+        if (Bruiser != null)
+        {
+            //Tell them they got shot!
+            Bruiser.GetShot();
+        }
+        
+        RandomController Random = other.gameObject.GetComponent<RandomController>();
+        //If so. . .
+        if (Random != null)
+        {
+            //Tell them they got shot!
+            Random.GetShot();
+        }
         
         //If I bump into something that isn't the player
         if (!other.gameObject.CompareTag("Player"))

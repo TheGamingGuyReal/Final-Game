@@ -2018,6 +2018,8 @@ MonoBehaviour:
   TurretCount: 0
   BarricadeCount: 0
   SnowballCount: 0
+  BruiserCount: 0
+  RandomCount: 0
   Timer: 0
 --- !u!1001 &1831464243
 PrefabInstance:
