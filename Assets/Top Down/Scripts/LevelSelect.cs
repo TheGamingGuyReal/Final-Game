@@ -41,5 +41,10 @@ public class LevelSelect : MonoBehaviour
             ExplainerText.text = "Loading Level 5!";
             SceneManager.LoadScene("Level 5");
         }
+        if (Keyboard.current.digit6Key.isPressed)
+        {
+            ExplainerText.text = "Loading Boss!"; 
+            SceneManager.LoadScene("Boss Level");
+        }
     }
 }

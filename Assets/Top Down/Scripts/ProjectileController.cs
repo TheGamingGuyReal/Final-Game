@@ -74,6 +74,14 @@ public class ProjectileController : MonoBehaviour
             Random.GetShot();
         }
         
+        BossController Boss = other.gameObject.GetComponent<BossController>();
+        //If so. . .
+        if (Boss != null)
+        {
+            //Tell them they got shot!
+            Boss.GetShot();
+        }
+        
         //If I bump into something that isn't the player
         if (!other.gameObject.CompareTag("Player"))
         {
