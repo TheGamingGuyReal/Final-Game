@@ -41,9 +41,9 @@ public class RandomController : MonoBehaviour
     {
         Player = GameObject.FindGameObjectWithTag("Player");
         HealthText.text = Health.ToString();
-        Speed = Random.Range(1.5f, 4.5f);
+        Speed = Random.Range(1.5f, 5.5f);
         Projectile = Random.Range(1, 6);
-        Health = Random.Range(3, 7);
+        Health = Random.Range(3, 8);
     }
 
     void Update()
