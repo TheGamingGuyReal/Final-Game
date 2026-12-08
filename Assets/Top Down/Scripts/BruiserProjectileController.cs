@@ -53,7 +53,7 @@ public class BruiserProjectileController : MonoBehaviour
         }
         
         //If I bump into something that isn't another hazard
-        if (!other.gameObject.CompareTag("Hazard") && !other.gameObject.CompareTag("EnemyProjectile"))
+        if (!other.gameObject.CompareTag("Hazard") && !other.gameObject.CompareTag("EnemyProjectile") && !other.gameObject.CompareTag("PlayerProjectile"))
         {
             //then self destruct
             Destroy(gameObject);

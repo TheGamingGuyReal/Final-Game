@@ -26,11 +26,15 @@ public class LevelSelect : MonoBehaviour
             ExplainerText.text = "Loading Level 2!";
             SceneManager.LoadScene("Level 2");
         }
-
         if (Keyboard.current.digit3Key.isPressed)
         {
             ExplainerText.text = "Loading Level 3!";
             SceneManager.LoadScene("Level 3");
+        }
+        if (Keyboard.current.digit4Key.isPressed)
+        {
+            ExplainerText.text = "Loading Level 4!";
+            SceneManager.LoadScene("Level 4");
         }
     }
 }
